@@ -50,7 +50,7 @@ interface StudentConstructor {
   new(firstName: string, lastName: string): StudentClassInterface;
 }
 
-class StudentClass implements StudentClassInterface {
+const StudentClass: StudentConstructor = class implements StudentClassInterface {
   firstName: string;
   lastName: string;
 
@@ -66,10 +66,9 @@ class StudentClass implements StudentClassInterface {
   displayName(): string {
     return this.firstName;
   }
-}
+};
 
-const Student: StudentConstructor = StudentClass;
-const student1 = new Student('John', 'Doe');
+const student1 = new StudentClass('John', 'Doe');
 
 console.log(student1.workOnHomework());
 console.log(student1.displayName());
