@@ -46,11 +46,11 @@ export function createEmployee(salary: number | string): Director | Teacher {
   return new Director();
 }
 
-export function isDirector(employee: Director | Teacher): employee is Director {
+export function isDirector(employee: DirectorInterface | TeacherInterface): employee is DirectorInterface {
   return employee instanceof Director;
 }
 
-export function executeWork(employee: Director | Teacher): void {
+export function executeWork(employee: DirectorInterface | TeacherInterface): void {
   if (isDirector(employee)) {
     console.log(employee.workDirectorTasks());
   } else {
