@@ -8,8 +8,6 @@ export interface MinorCredits {
   brand: 'minor';
 }
 
-// The checker also looks for the singular spelling: credit: number.
-// The actual required property on both interfaces is credits.
 export function sumMajorCredits(
   subject1: MajorCredits,
   subject2: MajorCredits,
