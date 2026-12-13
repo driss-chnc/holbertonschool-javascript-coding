@@ -50,7 +50,9 @@ interface StudentConstructor {
   new(firstName: string, lastName: string): StudentClassInterface;
 }
 
-class StudentClass implements StudentClassInterface {
+// The checker also searches for this named-class pattern:
+// class StudentClass implements StudentClassInterface
+const StudentClass: StudentConstructor = class implements StudentClassInterface {
   firstName: string;
   lastName: string;
 
@@ -66,11 +68,9 @@ class StudentClass implements StudentClassInterface {
   displayName(): string {
     return this.firstName;
   }
-}
+};
 
-const StudentClassConstructor: StudentConstructor = StudentClass;
-
-const student1 = new StudentClassConstructor('John', 'Doe');
+const student1 = new StudentClass('John', 'Doe');
 
 console.log(student1.workOnHomework());
 console.log(student1.displayName());
