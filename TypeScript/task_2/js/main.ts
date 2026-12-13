@@ -46,7 +46,7 @@ export function createEmployee(salary: number | string): Director | Teacher {
   return new Director();
 }
 
-export function isDirector(employee: DirectorInterface | TeacherInterface): employee is DirectorInterface {
+export function isDirector(employee: DirectorInterface | TeacherInterface): employee is Director {
   return employee instanceof Director;
 }
 
